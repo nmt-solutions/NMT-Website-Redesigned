@@ -1,6 +1,6 @@
 ﻿# NMT Solutions website
 
-A Next.js 14 and React 18 website for NMT Solutions. It describes our services, technology stack, and projects, with an interactive 3D service scene and animated architecture diagrams.
+A Next.js 16 and React 19 website for NMT Solutions. It describes our services, technology stack, and projects, with an interactive 3D service scene and animated architecture diagrams.
 
 ## Run locally
 
@@ -62,11 +62,11 @@ node -e "require('sharp')('public/brand/social-card.svg').png().toFile('public/o
 
 ## Motion and accessibility
 
-React Three Fiber 8 matches the existing React 18 version. Framer Motion handles UI transitions; Fiber owns the hero's mesh transforms. The 3D code is loaded separately, uses procedural geometry without remote model or font requests, limits pixel density, suspends drawing offscreen/in background tabs, and respects reduced motion. The header and hero share a manual motion pause control. Native HTML controls duplicate every informational canvas interaction, and a CSS illustration is available without WebGL.
+React Three Fiber 9 matches React 19. Framer Motion handles UI transitions; Fiber owns the hero's mesh transforms. The 3D code is loaded separately, uses procedural geometry without remote model or font requests, limits pixel density, suspends drawing offscreen/in background tabs, and respects reduced motion. The header and hero share a manual motion pause control. Native HTML controls duplicate every informational canvas interaction, and a CSS illustration is available without WebGL.
 
 The technology section uses category-specific SVG architecture diagrams instead of generic stacked plates: components forming a browser interface, shared mobile code reaching iOS and Android, API requests and background jobs, and IoT. The IoT flow is App → API → PostgreSQL, with a separate API → Cloudflare Tunnel → Raspberry Pi device branch. Each flow loops automatically. A keyboard-accessible pause/resume button below the diagram shares the site's motion control and preserves the flow's position. Framer Motion updates one motion value for the SVG signals; drawing stops offscreen and in background tabs. Reduced-motion preferences produce a static highlight. These diagrams need no WebGL and render without a graphics download. `TechnologyDiagram.tsx` owns the diagrams and their explanatory captions.
 
-The navigation selection follows the current section and responds to focus and pointer input. Service cards reveal implementation details with keyboard-accessible buttons. A faint SVG network follows the selected service, pauses in background tabs, and uses Framer Motion values for a small pointer response. It does not create another WebGL context or display simulated live metrics. Route loading uses stacked isometric panels and a travelling signal; pending form buttons use three signal bars. Both respect reduced motion.
+The navigation selection follows the current section and responds to focus and pointer input. Service cards reveal implementation details with keyboard-accessible buttons. A faint SVG network follows the selected service, pauses in background tabs, and uses Framer Motion values for a small pointer response. It does not create another WebGL context or display simulated live metrics. `LoadingFallback` shows stacked isometric panels and a travelling signal; pending form buttons use three signal bars. Both respect reduced motion. There is no `loading.tsx`: every page is static, and Next.js 16 would send the pages hidden behind it until JavaScript runs.
 
 The interface includes a skip link, semantic landmarks and headings, visible keyboard focus, live selection announcements, native FAQ disclosures, an Escape-dismissable mobile menu, and reduced-transparency/high-contrast preferences.
 
