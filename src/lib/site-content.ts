@@ -9,6 +9,20 @@ export const site = {
     "NMT Solutions builds custom web and mobile applications, IoT systems, business automation, and connected cloud services. Explore our expertise, technology stack, and upcoming products.",
 };
 
+// Who runs this website. The law in India wants these facts on the first page:
+// rule 26 of the Companies (Incorporation) Rules, 2014, and section 12(3) of the
+// Companies Act, 2013. The words in brackets have to stand below the name.
+export const company = {
+  legalName: "NMT Solutions (OPC) Private Limited",
+  kind: "(One Person Company)",
+  address:
+    "Flat No 101, Ruchera Apt, Ambedkar Road, Kalyan, Thane, Maharashtra 421301, India",
+  town: "Kalyan",
+  cin: "U47912MH2025OPC438916",
+  phone: "+91 86918 61145",
+  contact: "Wafa Khan, Director",
+} as const;
+
 export const services = [
   {
     id: "web",

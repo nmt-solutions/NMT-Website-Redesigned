@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import NMTTextLogo from "./NMTTextLogo";
-import { site } from "@/lib/site-content";
+import { company, site } from "@/lib/site-content";
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -31,6 +31,30 @@ export default function Footer() {
             </a>
           </div>
         </div>
+        <address className="footer-company">
+          <p>
+            <strong>{company.legalName}</strong>
+            <br />
+            {company.kind}
+            <br />
+            CIN: {company.cin}
+          </p>
+          <p>
+            Registered office:
+            <br />
+            {company.address}
+          </p>
+          <p>
+            Phone:{" "}
+            <a href={`tel:${company.phone.replaceAll(" ", "")}`}>
+              {company.phone}
+            </a>
+            <br />
+            Email: <a href={`mailto:${site.email}`}>{site.email}</a>
+            <br />
+            Questions and complaints: {company.contact}
+          </p>
+        </address>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} NMT Solutions</span>
           <div>
