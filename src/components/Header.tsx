@@ -169,12 +169,12 @@ export default function Header() {
                   <Pause size={15} aria-hidden="true" />
                 )}
               </button>
-              <a className="header-contact" href="/#contact">
+              <Link className="header-contact" href="/#contact">
                 <span>Contact us</span>
                 <span className="action-icon">
                   <ArrowUpRight size={16} aria-hidden="true" />
                 </span>
-              </a>
+              </Link>
               <button
                 ref={menuButton}
                 className="menu-toggle"
@@ -213,10 +213,10 @@ export default function Header() {
                 </Link>
               );
             })}
-            <a href="/#contact" onClick={() => setOpen(false)}>
+            <Link href="/#contact" onClick={() => setOpen(false)}>
               Contact us
               <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            </Link>
           </nav>
         </m.header>
       </MotionConfig>

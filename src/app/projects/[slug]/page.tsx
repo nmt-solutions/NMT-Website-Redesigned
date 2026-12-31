@@ -5,13 +5,14 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { projects, site, controlNestDetails } from "@/lib/site-content";
 import { StructuredData } from "@/components/revamp/StructuredData";
 import { pageMetadata } from "@/lib/metadata";
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
-export function generateMetadata({ params }: Props): Metadata {
-  const project = projects.find((project) => project.slug === params.slug);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((project) => project.slug === slug);
   if (!project) return {};
   return pageMetadata(
     `${project.name}. ${project.status}`,
@@ -19,8 +20,9 @@ export function generateMetadata({ params }: Props): Metadata {
     `/projects/${project.slug}`,
   );
 }
-export default function ProjectPage({ params }: Props) {
-  const project = projects.find((project) => project.slug === params.slug);
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = projects.find((project) => project.slug === slug);
   if (!project) notFound();
   return (
     <>
