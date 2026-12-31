@@ -1435,6 +1435,27 @@ main:focus {
   margin-top: 17px;
   color: #755d84;
 }
+.footer-company {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 18px 35px;
+  padding-block: 26px;
+  border-top: 1px solid var(--line);
+  color: #55627f;
+  font-size: 12px;
+  font-style: normal;
+  line-height: 1.9;
+}
+.footer-company strong {
+  font-weight: 600;
+}
+.footer-company a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-company a:hover {
+  color: var(--purple);
+}
 .footer-bottom {
   border-top: 1px solid var(--line);
   padding-top: 22px;
@@ -1697,6 +1718,14 @@ main:focus {
   line-height: 1.9;
   color: var(--subtle);
   white-space: pre-line;
+}
+.legal-page p + p {
+  margin-top: 12px;
+}
+.legal-page a {
+  color: var(--purple);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .legal-page ul {
   padding-left: 24px;
@@ -2027,6 +2056,9 @@ main:focus {
   .footer-email {
     grid-column: 1/-1;
     padding-top: 0;
+  }
+  .footer-company {
+    grid-template-columns: 1fr;
   }
   .footer-email > a {
     font-size: 13px;

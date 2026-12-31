@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { site } from "../src/lib/site-content";
+import { company, site } from "../src/lib/site-content";
 
 test("service and technology controls work with keyboard and have no axe WCAG violations", async ({
   page,
@@ -245,6 +245,18 @@ test("public pages are crawlable without JavaScript, with unique canonical metad
   );
   await expect(page.locator("body")).not.toContainText("application pending");
   await expect(page.locator(".site-header .trademark-symbol")).toHaveText("™");
+  // The law in India wants these facts on the first page.
+  for (const fact of [
+    company.legalName,
+    company.kind,
+    company.address,
+    company.cin,
+    company.phone,
+    company.contact,
+    site.email,
+  ]) {
+    await expect(page.locator(".site-footer")).toContainText(fact);
+  }
   const schema = await page
     .locator('script[type="application/ld+json"]')
     .textContent();
