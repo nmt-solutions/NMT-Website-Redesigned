@@ -246,16 +246,18 @@ test("public pages are crawlable without JavaScript, with unique canonical metad
   await expect(page.locator("body")).not.toContainText("application pending");
   await expect(page.locator(".site-header .trademark-symbol")).toHaveText("™");
   // The law in India wants these facts on the first page.
+  const footer = page.locator(".site-footer");
   for (const fact of [
     company.legalName,
-    company.kind,
     company.address,
     company.cin,
-    company.phone,
-    company.contact,
-    site.email,
+    company.officer.name,
   ]) {
-    await expect(page.locator(".site-footer")).toContainText(fact);
+    await expect(footer).toContainText(fact);
+  }
+  // How to reach us stands once, below the name of the grievance officer.
+  for (const contact of [company.phone, site.email]) {
+    await expect(footer.getByText(contact)).toHaveCount(1);
   }
   const schema = await page
     .locator('script[type="application/ld+json"]')
@@ -269,6 +271,14 @@ test("public pages are crawlable without JavaScript, with unique canonical metad
     const response = await request.get(path);
     expect(response.status()).toBe(200);
     expect(await response.text()).toContain(text);
+  }
+  for (const [path, type] of [
+    ["/icon.svg", "image/svg+xml"],
+    ["/favicon.ico", "image/x-icon"],
+  ]) {
+    const icon = await request.get(path);
+    expect(icon.status()).toBe(200);
+    expect(icon.headers()["content-type"]).toContain(type);
   }
   const image = await request.get("/og-image.png");
   expect(image.status()).toBe(200);

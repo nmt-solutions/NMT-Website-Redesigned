@@ -1393,7 +1393,7 @@ main:focus {
 }
 .footer-top {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 35px;
   padding-bottom: 45px;
 }
@@ -1417,27 +1417,9 @@ main:focus {
   color: var(--purple);
   text-decoration: underline;
 }
-.footer-email {
-  padding-top: 7px;
-}
-.footer-email > span {
-  font-family: var(--mono);
-  font-size: 8px;
-  letter-spacing: 1px;
-  color: #675772;
-}
-.footer-email > a {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 13px;
-  letter-spacing: -0.2px;
-  margin-top: 17px;
-  color: #755d84;
-}
 .footer-company {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 18px 35px;
   padding-block: 26px;
   border-top: 1px solid var(--line);
@@ -1805,9 +1787,6 @@ main:focus {
   .contact-link > svg {
     margin-left: 0;
   }
-  .footer-email > a {
-    font-size: 11px;
-  }
   .capability-strip {
     gap: 18px;
   }
@@ -2050,19 +2029,10 @@ main:focus {
     width: 18px;
   }
   .footer-top {
-    grid-template-columns: 1fr 1fr;
     gap: 30px;
-  }
-  .footer-email {
-    grid-column: 1/-1;
-    padding-top: 0;
   }
   .footer-company {
     grid-template-columns: 1fr;
-  }
-  .footer-email > a {
-    font-size: 13px;
-    margin-top: 10px;
   }
   .footer-note {
     display: none;
@@ -2481,9 +2451,6 @@ main:focus {
   }
   .footer-top p {
     font-size: 10px;
-  }
-  .footer-email > a {
-    font-size: 12px;
   }
   .footer-bottom {
     align-items: flex-start;

@@ -1165,14 +1165,8 @@ h3,
 }
 .footer-top p,
 .footer-top nav,
-.footer-email > span,
-.footer-email > a,
 .footer-bottom {
   color: #55627f;
-}
-.footer-email > span {
-  font-size: 10px;
-  letter-spacing: 0.04em;
 }
 .footer-top p,
 .footer-top nav {

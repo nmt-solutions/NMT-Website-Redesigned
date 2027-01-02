@@ -75,8 +75,8 @@ export default function Privacy() {
           You can ask what we have about you, have it corrected or deleted, and
           take back a yes that you gave us. Write to{" "}
           <a href={`mailto:${site.email}`}>{site.email}</a>. Our grievance
-          officer, {company.contact}, takes care of it and answers within one
-          month.
+          officer, {company.officer.name}, {company.officer.role}, takes care of
+          it and answers within one month.
         </p>
         <p>
           If the law of your country gives you more rights, you have these too.
